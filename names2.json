@@ -1,1 +1,1 @@
-{"only_sp":" ","only_tab":"\t","nbsp_only":"\u00a0","empty":""}
+{"nbsp_pad":" \u00a0 ","mix_sp_tab":" \t","mid_nul":"zzq-k\u0000mid","lead_nul":"\u0000zzq-k-ln","trail_nul":"zzq-k-tn\u0000","only_nul":"\u0000","bel":"zzq-k-bel\u0007","del_edge":"zzq-k-del\u007f","mid_sp_only":" zzq k mid "}
