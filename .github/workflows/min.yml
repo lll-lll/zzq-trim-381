@@ -1,0 +1,31 @@
+name: min probe
+on: push
+permissions:
+  checks: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -o /tmp/o1.json -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H 'Accept: application/vnd.github+json' -H 'Content-Type: application/json' \
+            -d '{"name":" zzq-m-lead ","head_sha":"'$GITHUB_SHA'","status":"completed","conclusion":"success"}' \
+            https://api.github.com/repos/$GITHUB_REPOSITORY/check-runs
+          curl -sS -o /tmp/o2.json -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H 'Accept: application/vnd.github+json' -H 'Content-Type: application/json' \
+            -d '{"name":"zzq-m-cr\r","head_sha":"'$GITHUB_SHA'","status":"completed","conclusion":"success"}' \
+            https://api.github.com/repos/$GITHUB_REPOSITORY/check-runs
+          curl -sS -o /tmp/o3.json -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H 'Accept: application/vnd.github+json' -H 'Content-Type: application/json' \
+            --data-binary @- <<JSON https://api.github.com/repos/$GITHUB_REPOSITORY/check-runs
+          {"name":" zzq-m-nbsp ","head_sha":"$GITHUB_SHA","status":"completed","conclusion":"success"}
+          JSON
+          python3 -c "
+import json
+for i in (1,2,3):
+    try: print('PROBE%d saved='%i + repr(json.load(open('/tmp/o%d.json'%i)).get('name')))
+    except Exception as e: print('PROBE%d err %s'%(i,e))
+"
