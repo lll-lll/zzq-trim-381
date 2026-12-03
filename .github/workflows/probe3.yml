@@ -1,0 +1,7 @@
+name: probe py
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: python3 -c "print('hi')"
