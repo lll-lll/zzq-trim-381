@@ -10,5 +10,6 @@ jobs:
       - name: run
         env:
           GT: ${{ secrets.GITHUB_TOKEN }}
+          ZZQ_CONC: failure
         run: |
           python3 names.py
