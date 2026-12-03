@@ -1,5 +1,7 @@
 name: probe C
 on: push
+permissions:
+  checks: write
 jobs:
   p:
     runs-on: ubuntu-latest
