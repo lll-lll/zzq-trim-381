@@ -1,0 +1,33 @@
+name: direct trim two
+on: push
+permissions:
+  checks: write
+jobs:
+  d:
+    name: direct2
+    runs-on: ubuntu-latest
+    steps:
+      - name: post
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 <<'ZZQEOF'
+import json,os,subprocess
+tok=os.environ['TOKEN']; sha=os.environ['SHA']; repo=os.environ['REPO']
+cases={'nbsp_edge':'\u00a0zzq-d-nbsp\u00a0','lead_tail_sp':' zzq-d-sp ','trail_cr':'zzq-d-cr\r'}
+for k,name in cases.items():
+    payload=json.dumps({'name':name,'head_sha':sha,'status':'completed','conclusion':'success'})
+    out=subprocess.run(['curl','-s','-w','\\n%{http_code}','-X','POST',
+      '-H','Authorization: Bearer '+tok,'-H','Accept: application/vnd.github+json',
+      '-H','Content-Type: application/json','-d',payload,
+      'https://api.github.com/repos/'+repo+'/check-runs'],capture_output=True,text=True).stdout
+    bb,code=out.rsplit('\\n',1)
+    saved=None
+    try:
+        saved=repr(json.loads(bb).get('name'))
+    except Exception:
+        saved='<'+bb[:60]+'>'
+    print('PROBE %s sent=%r http=%s saved=%s'%(k,name,code,saved))
+          ZZQEOF
