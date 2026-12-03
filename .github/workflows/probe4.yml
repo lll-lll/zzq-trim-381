@@ -1,0 +1,16 @@
+name: probe curl
+on: push
+permissions:
+  checks: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          printf '%s' '{"name":" zzq-m-lead ","head_sha":"'"$GITHUB_SHA"'","status":"completed","conclusion":"success"}' > /tmp/p1.json
+          curl -sS -o /tmp/o1.json -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Content-Type: application/json' --data @/tmp/p1.json https://api.github.com/repos/$GITHUB_REPOSITORY/check-runs
+          printf '%s' '{"name":"zzq-m-cr","head_sha":"'"$GITHUB_SHA"'","status":"completed","conclusion":"success"}' > /tmp/p2.json
+          curl -sS -o /tmp/o2.json -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Content-Type: application/json' --data @/tmp/p2.json https://api.github.com/repos/$GITHUB_REPOSITORY/check-runs
+          printf '%s' '{"name":"Â zzq-m-nbspÂ ","head_sha":"'"$GITHUB_SHA"'","status":"completed","conclusion":"success"}' > /tmp/p3.json
+          curl -sS -o /tmp/o3.json -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Content-Type: application/json' --data @/tmp/p3.json https://api.github.com/repos/$GITHUB_REPOSITORY/check-runs
+          for i in 1 2 3; do python3 -c "import json,sys;d=json.load(open('/tmp/o'$i'.json'));print('PROBE'$i' saved='+repr(d.get('name'))+' msg='+str(d.get('message')))" ; done
