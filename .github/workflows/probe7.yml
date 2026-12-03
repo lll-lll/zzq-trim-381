@@ -1,0 +1,12 @@
+name: probe C
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          GT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 names.py
