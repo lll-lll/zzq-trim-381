@@ -1,0 +1,10 @@
+name: probe A
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          printf '%s' '{"name":" zzq-a-lead ","head_sha":"'"$GITHUB_SHA"'","status":"completed","conclusion":"success"}' > /tmp/p1.json
+          curl -sS -o /tmp/o1.json -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Content-Type: application/json' --data @/tmp/p1.json https://api.github.com/repos/$GITHUB_REPOSITORY/check-runs
+          cat /tmp/o1.json
