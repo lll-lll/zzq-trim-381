@@ -1,0 +1,11 @@
+name: probe B
+on: push
+permissions:
+  checks: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          printf '%s' '{"name":" zzq-b ","head_sha":"x"}' > /tmp/p.json
+          cat /tmp/p.json
