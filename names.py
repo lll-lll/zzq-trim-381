@@ -1,6 +1,6 @@
 import json,os,subprocess as sp
 tok=os.environ['GT']; sha=os.environ['GITHUB_SHA']; repo=os.environ['GITHUB_REPOSITORY']
-names=json.load(open('/tmp/names.json'))
+names=json.load(open('names.json'))
 for k in sorted(names):
     body=json.dumps({'name':names[k],'head_sha':sha,'status':'completed','conclusion':'success'})
     open('/tmp/b.json','w').write(body)
