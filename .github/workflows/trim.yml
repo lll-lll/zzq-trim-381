@@ -1,0 +1,28 @@
+name: trim probe
+on: push
+jobs:
+  j0:
+    name: " zzq-j-lead "
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  j1:
+    name: "zzq-j-rlf\n"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  j2:
+    name: "\tzzq-j-ltab"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  j3:
+    name: " zzq-j-nbsp "
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  j4:
+    name: "zzq-j-plain"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
